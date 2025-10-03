@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            {% if request.user == profile %}
+                <h2>User   : {{ profile.username }}</h2>
+                <h2>E-mail : {{ profile.email }}</h2>
+            {% else %}
+                <h2>Author   : {{ profile.username }}</h2>
+            {% endif %}
+        </div>
+
+        <div class="col-md-4 d-flex justify-content-end">
+            <div class="p-4 border rounded shadow-sm bg-light w-100" style="max-width: 300px;">
+                <div class="d-flex flex-column gap-3">
+                    {% if request.user == profile %}
+                        <a href="{% url 'my_posts' %}" class="btn btn-primary btn-block py-2">My Posts</a>
+                    {% else %}
+                        <a href="{% url 'posts_by_author' profile.id %}" class="btn btn-primary btn-block py-2">Author's Posts</a>
+                    {% endif %}
+
+                    {% if request.user == profile %}
+                        <a href="{% url 'update_profile' %}" class="btn btn-secondary btn-block py-2">Update Profile</a>
+                        <a href="{% url 'change_pass' %}" class="btn btn-warning btn-block py-2">Change Password</a>
+                        <a href="{% url 'delete_account' %}" class="btn btn-danger btn-block py-2" onclick="return confirm('Are you sure you want to delete your account? This action cannot be undone!');">Delete Account</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% load crispy_forms_tags %}
+
+{% block content%}
+
+<div class="posts-grid">
+{% for post in posts %}
+    <div class="card mx-3 my-3">
+        <div class="card-body">
+            <h5 class="card-title">{{ post.title }}</h5>
+            <p class="card-text">{{ post.content|truncatechars:50 }}</p>
+            <p class="card-text"><small class="text-muted">{{ post.author.username }}</small></p>
+            <a href="{% url 'post_details' post.pk %}" class="btn btn-primary">Read More</a>
+        </div>
+    </div>
+{% empty %}
+<p>No blogs found.</p>
+{% endfor %}
+</div>
+
+
+
+{% endblock %}

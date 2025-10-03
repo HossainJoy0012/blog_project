@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+<h2>Filter Posts by Category</h2>
+<form method="get" action="{% url 'posts_by_categories' %}">
+  {{ form|crispy }}
+    <div class="row">
+      {% for category in categories %}
+        <div class="col-6 col-md-4 col-lg-3">
+          <label>
+            <input type="checkbox" name="categories" value="{{ category.id }}">
+              {{ category.name }}
+          </label><br>
+        </div>
+        {% empty %}
+        <p>No categories found.</p>
+      {% endfor %}   
+    </div>
+    <br>
+    <br>
+    <br>
+    <div class="d-flex justify-content-center">
+      <button type="submit" class="btn btn-warning w-50">Filter</button>
+    </div>
+</form>
+{% endblock %}
+
